@@ -103,6 +103,10 @@ tmux_conf_theme_colour_14="#080808"   # dark gray
 tmux_conf_theme_colour_15="#080808"   # dark gray
 tmux_conf_theme_colour_16="#d70000"   # red
 tmux_conf_theme_colour_17="#e4e4e4"   # white
+# Freddie Modify
+DarkGreen="#2b764e"
+Gray="#303030"
+# End of Freddie Modify
 
 # default theme (ansi)
 #tmux_conf_theme_colour_1="colour0"
@@ -143,9 +147,9 @@ tmux_conf_theme_pane_border_style=thin
 
 # pane borders colours:
 tmux_conf_theme_pane_border="$tmux_conf_theme_colour_2"
-tmux_conf_theme_pane_active_border="$tmux_conf_theme_colour_4"
+tmux_conf_theme_pane_active_border="$DarkGreen" #"$tmux_conf_theme_colour_4"
 %if #{>=:#{version},3.2}
-tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_9,#{?synchronize-panes,$tmux_conf_theme_colour_16,$tmux_conf_theme_colour_4}}"
+tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_9,#{?synchronize-panes,$tmux_conf_theme_colour_16,$DarkGreen}}" #tmux_conf_theme_colour_4
 %endif
 
 # pane indicator colours (when you hit <prefix> q)
@@ -214,8 +218,11 @@ tmux_conf_theme_window_status_format="#I #W#{?#{||:#{window_bell_flag},#{window_
 #     - #{pretty_pane_current_path}
 #     - #{username}
 #     - #{username_ssh}
-tmux_conf_theme_window_status_current_fg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_window_status_current_bg="$tmux_conf_theme_colour_4"
+#
+# Freddie Modify
+tmux_conf_theme_window_status_current_fg="$tmux_conf_theme_colour_7" # #tmux_conf_theme_window_status_current_fg="$tmux_conf_theme_colour_1"
+tmux_conf_theme_window_status_current_bg="$Gray" #tmux_conf_theme_window_status_current_bg="$tmux_conf_theme_colour_4"
+# End of Freddie Modify
 tmux_conf_theme_window_status_current_attr="bold"
 tmux_conf_theme_window_status_current_format="#I #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
 #tmux_conf_theme_window_status_current_format="#{circled_window_index} #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
@@ -279,13 +286,17 @@ tmux_conf_theme_status_left=" ❐ #S | ↑#{?uptime_y, #{uptime_y}y,}#{?uptime_d
 tmux_conf_theme_status_right=" #{prefix}#{mouse}#{pairing}#{synchronized}#{?battery_status, #{battery_status},}#{?battery_bar, #{battery_bar},}#{?battery_percentage, #{battery_percentage},} , %R , %d %b | #{username}#{root} | #{hostname} "
 
 # status left style
-tmux_conf_theme_status_left_fg="$tmux_conf_theme_colour_6,$tmux_conf_theme_colour_7,$tmux_conf_theme_colour_8"
-tmux_conf_theme_status_left_bg="$tmux_conf_theme_colour_9,$tmux_conf_theme_colour_10,$tmux_conf_theme_colour_11"
+# Freddie Modify
+tmux_conf_theme_status_left_fg="$tmux_conf_theme_colour_7,$tmux_conf_theme_colour_7,$tmux_conf_theme_colour_8"  # tmux_conf_theme_status_left_fg="$tmux_conf_theme_colour_6,$tmux_conf_theme_colour_7,$tmux_conf_theme_colour_8"
+tmux_conf_theme_status_left_bg="$Gray,$Gray,$tmux_conf_theme_colour_11"                                         # tmux_conf_theme_status_left_bg="$tmux_conf_theme_colour_9,$tmux_conf_theme_colour_10,$tmux_conf_theme_colour_11"
+# End of Freddie Modify
 tmux_conf_theme_status_left_attr="bold,none,none"
 
 # status right style
-tmux_conf_theme_status_right_fg="$tmux_conf_theme_colour_12,$tmux_conf_theme_colour_13,$tmux_conf_theme_colour_14"
-tmux_conf_theme_status_right_bg="$tmux_conf_theme_colour_15,$tmux_conf_theme_colour_16,$tmux_conf_theme_colour_17"
+# Freddie Modify
+tmux_conf_theme_status_right_fg="$tmux_conf_theme_colour_12,$tmux_conf_theme_colour_13,$tmux_conf_theme_colour_14"  # tmux_conf_theme_status_right_fg="$tmux_conf_theme_colour_12,$tmux_conf_theme_colour_13,$tmux_conf_theme_colour_14"
+tmux_conf_theme_status_right_bg="$tmux_conf_theme_colour_15,$Gray,$tmux_conf_theme_colour_17"                       # tmux_conf_theme_status_right_bg="$tmux_conf_theme_colour_15,$tmux_conf_theme_colour_16,$tmux_conf_theme_colour_17"
+# End of Freddie Modify
 tmux_conf_theme_status_right_attr="none,none,bold"
 
 # pairing indicator
@@ -334,10 +345,11 @@ tmux_conf_battery_bar_length="auto"
 #   - heat
 #   - "colour_full_fg,colour_empty_fg,colour_bg"
 #   - gradient(colour_fg_1,colour_fg_2,...,colour_fg_n)
-tmux_conf_battery_bar_palette="gradient"
+# Freddie Modify
+tmux_conf_battery_bar_palette="heat" #tmux_conf_battery_bar_palette="gradient"
+# End of Freddie Modify
 #tmux_conf_battery_bar_palette="#d70000,#e4e4e4,#000000"   # red, white, black
 #tmux_conf_battery_bar_palette="gradient(#00afff,#47a2ff,#7c91ff,#ac7afb,#d65be2,#e163df,#eb6cdd,#f475db,#ec9ff1,#eac3fe,#efe2ff,#ffffff)"
-
 # battery hbar palette, possible values are:
 #   - gradient (default)
 #   - heat
@@ -386,8 +398,9 @@ tmux_conf_theme_clock_style="24"
 #   - false (default)
 #   - disabled
 # on Linux, this requires xsel, xclip or wl-copy
-tmux_conf_copy_to_os_clipboard=false
-
+# Freddie Modify
+tmux_conf_copy_to_os_clipboard=true #false
+# End of Freddie Modify
 
 # -- urlscan -------------------------------------------------------------------
 
@@ -412,10 +425,12 @@ tmux_conf_urlscan_options="--compact --dedupe"
 
 # replace C-b by C-a instead of using both prefixes
 # set -gu prefix2
-# unbind C-a
-# unbind C-b
-# set -g prefix C-a
-# bind C-a send-prefix
+# Freddie Modify
+unbind C-a
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix
+# End of Freddie Modify
 
 # if you don't want Oh my tmux! to alter a binding or a setting, use #!important
 # bind c new-window -c '#{pane_current_path}' #!important
@@ -467,6 +482,44 @@ tmux_conf_uninstall_plugins_on_reload=false
 #set -g @continuum-restore 'on'
 
 
+# Freddie Modify
+# allow navigation between tmux pane and vim 
+# reference https://github.com/christoomey/vim-tmux-navigator
+is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
+    | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?|fzf)(diff)?$'"
+bind-key -n 'C-h' if-shell "$is_vim" 'send-keys C-h'  'select-pane -L'
+bind-key -n 'C-j' if-shell "$is_vim" 'send-keys C-j'  'select-pane -D'
+bind-key -n 'C-k' if-shell "$is_vim" 'send-keys C-k'  'select-pane -U'
+bind-key -n 'C-l' if-shell "$is_vim" 'send-keys C-l'  'select-pane -R'
+tmux_version='$(tmux -V | sed -En "s/^tmux ([0-9]+(.[0-9]+)?).*/\1/p")'
+if-shell -b '[ "$(echo "$tmux_version < 3.0" | bc)" = 1 ]' \
+    "bind-key -n 'C-\\' if-shell \"$is_vim\" 'send-keys C-\\'  'select-pane -l'"
+if-shell -b '[ "$(echo "$tmux_version >= 3.0" | bc)" = 1 ]' \
+    "bind-key -n 'C-\\' if-shell \"$is_vim\" 'send-keys C-\\\\'  'select-pane -l'"
+# https://www.youtube.com/watch?v=DzNmUNvnB04&list=PL7_TKSlLC46fBLaVaIql8W0hpBajbp4ww&index=44&t=513s
+set -g base-index 1 
+set -g pane-base-index 1
+set-window-option -g pane-base-index 1 
+set-option -g renumber-windows on 
+
+# split pane in current pane work directory
+bind '"' split-window -v -c "#{pane_current_path}" 
+bind % split-window -h -c "#{pane_current_path}"
+
+
+# didn't work because it use the env var from tmux server
+ # bind % split-window -h -c "#{pane_current_path}" -e "NO_BLE=$NO_BLE" 
+ #
+
+# this work but ugly
+# bind-key '*' send-keys C-u "tmux split-window -v -c '#{pane_current_path}' -e \"NO_BLE=\$NO_BLE\"" Enter
+# bind-key % send-keys C-u "tmux split-window -h -c '#{pane_current_path}' -e \"NO_BLE=\$NO_BLE\"" Enter
+
+
+# Will clear the stdout
+unbind C-l 
+bind C-l send-keys "C-l"
+# End of Freddie Modify
 # -- custom variables ----------------------------------------------------------
 
 # to define a custom #{foo} variable, define a POSIX shell function between the
